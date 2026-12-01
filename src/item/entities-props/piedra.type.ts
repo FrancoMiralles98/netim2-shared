@@ -28,6 +28,7 @@ export interface PiedraType extends UtilityBaseType {
  * @property {upgradeLv} - Nivel de mejora de la piedra
  */
 export interface PiedrasInItem {
+  id:string;
   idItem: number;
   name: string;
   upgradeLv: number;
