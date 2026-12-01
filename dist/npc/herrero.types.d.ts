@@ -1,7 +1,11 @@
 import { CharacterPersistence } from "../character/character-persistence.type";
 import { InventoryItem } from "../inventory/inventory-item.type";
 import { InventoryChangeResult } from "../inventory/item-to-update.types";
-import { EquipType, IdItemList, ItemDTO, UpgradeLv } from "../item/item-index";
+import { EquipType, IdItemList, ItemDTO, PiedraType, UpgradeLv } from "../item/item-index";
+/** Tipos de catálogo que admite el herrero. */
+export type ForgeItem = EquipType | PiedraType;
+/** Equipo o piedra con identidad y posición de inventario. */
+export type ForgeInventoryItem = ForgeItem & Pick<InventoryItem, 'id' | 'position'>;
 /** Identificadores de instancias del inventario; no son IDs del catálogo. */
 export interface PreviewForgeUpgradeRequest {
     itemId: string;
@@ -16,7 +20,7 @@ export interface ForgeOutcomeChances {
 }
 /** Consulta informativa; no consume materiales ni modifica el personaje. */
 export interface PreviewForgeUpgradeResponse {
-    item: EquipType;
+    item: ForgeItem;
     targetUpgradeLv: ForgeTargetUpgradeLv;
     materials: {
         item: ItemDTO;
@@ -79,7 +83,7 @@ export interface ForgeUpgradeConfig {
 }
 /** Contratos auxiliares de ejecución para incorporar posteriormente a netim2-shared. */
 export interface UpgradeForgeItemRequest {
-    /** ID de instancia del equipo en el inventario. */
+    /** ID de instancia del equipo o piedra en el inventario. */
     itemId: string;
     /** ID de catálogo del consumible elegido; omitir para mejorar sin bonificador. */
     modifierIdItem?: IdItemList;
@@ -88,9 +92,7 @@ export type ForgeUpgradeOutcome = 'success' | 'destroyed' | 'durability_loss' | 
 export interface UpgradeForgeItemResponse {
     outcome: ForgeUpgradeOutcome;
     /** Instancia final completa, o null cuando se destruyó. */
-    item: Extract<InventoryItem, {
-        type: 'equip';
-    }> | null;
+    item: ForgeInventoryItem | null;
     /** Cantidades finales de los recursos consumidos y eliminaciones, incluido el equipo destruido. */
     updatedItems: InventoryChangeResult[];
     yang: number;

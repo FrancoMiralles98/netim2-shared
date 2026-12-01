@@ -1,6 +1,7 @@
 import { BonusInItem } from '../../bonus/bonus-in-item.type';
 import { UpgradeLv } from '../config/general-implicit.type';
 import { UtilityBaseType } from './utility-base.type';
+import type { EquipmentForgeState } from './equip.type';
 /**
  * @description - Hace referencia a los objetos que son de utilidad en este caso las Piedras
  * que contienen bonus que se pueden añadir al equipo, es un hibrido entre un objeto de utilidad
@@ -12,6 +13,8 @@ export interface PiedraType extends UtilityBaseType {
     upgradeMax: number;
     type_utility: 'piedra';
     corruptExplicitBonus: BonusInItem[];
+    /** Durabilidad de la piedra independiente para las mejoras del herrero. */
+    forge: EquipmentForgeState;
 }
 /**
  * Representa una piedra ya incrustada en un ítem.
