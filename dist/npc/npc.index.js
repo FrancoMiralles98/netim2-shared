@@ -16,3 +16,4 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./shop.types"), exports);
 __exportStar(require("./herrero.types"), exports);
+__exportStar(require("./orfebre.types"), exports);

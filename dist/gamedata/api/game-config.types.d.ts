@@ -5,6 +5,7 @@ import { ActiveStatusEffectId, StatusEffectConfig } from "../../fight/fight.inde
 import type { IdItemList } from "../../item/iditems/id-item-list.type";
 import type { ItemDTO } from "../../item/item-dto";
 import type { ForgeAttemptModifierConfig } from "../../npc/herrero.types";
+import type { StoneCleaningEvent, StoneExtractionEvent } from "../../npc/orfebre.types";
 import type { UNIQUE_ID_SKILLS } from "../../skills/unique-id-skill.enum";
 import type { ZoneNames } from "../zone-names.type";
 /** Configuración pública del juego enviada por el backend al cliente. */
@@ -45,6 +46,15 @@ export type GameConfigResponse = {
         /** Consumibles de mejora con sus datos completos y efectos sobre el intento. */
         modifiers: ForgeModifierItemConfig[];
     };
+    orfebre: {
+        /** Acciones disponibles y el ítem de catálogo necesario para realizarlas. */
+        actions: OrfebreActionItemConfig[];
+    };
+};
+/** Evento de extracción o limpieza y el ítem utilizado para esa acción. */
+export type OrfebreActionItemConfig = {
+    event: StoneExtractionEvent['type'] | StoneCleaningEvent['type'];
+    item: ItemDTO;
 };
 /** Ítem de catálogo y reglas que aplica al utilizarlo en una mejora del herrero. */
 export type ForgeModifierItemConfig = {
