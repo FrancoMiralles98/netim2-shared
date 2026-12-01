@@ -48,6 +48,7 @@ export type GameConfigResponse = {
     orfebre: {
         /** Acciones disponibles y el ítem de catálogo necesario para realizarlas. */
         actions: OrfebreActionItemConfig[];
+        successChance: number
     };
 };
 
