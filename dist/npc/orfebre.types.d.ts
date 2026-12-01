@@ -1,25 +1,20 @@
 import { InventoryItem } from "../inventory/inventory-item.type";
 import { InventoryChangeResult } from "../inventory/item-to-update.types";
 import { IdItemList, PiedrasInItem, UpgradeLv } from "../item/item-index";
-/** IDs de instancia del inventario; no son IDs del catálogo. */
 export interface InsertStoneRequest {
     equipmentItemId: string;
     stoneItemId: string;
 }
-/** Datos comunes del intento para reproducir sus efectos en el frontend. */
 export interface StoneInsertionEventData {
     equipmentItemId: string;
-    /** Piedra consumida, incluso cuando el resultado fue una Piedra Rota. */
     consumedStone: {
         itemId: string;
         idItem: IdItemList;
         upgradeLv: UpgradeLv;
     };
-    /** Índice de base cero dentro de item.piedras. */
     slotIndex: number;
     insertedStone: PiedrasInItem;
 }
-/** El discriminador permite seleccionar la animación de éxito o rotura. */
 export type StoneInsertionEvent = (StoneInsertionEventData & {
     type: 'stone_inserted';
 }) | (StoneInsertionEventData & {
@@ -27,53 +22,54 @@ export type StoneInsertionEvent = (StoneInsertionEventData & {
 });
 export interface InsertStoneResponse {
     event: StoneInsertionEvent;
-    /** Equipo completo con la piedra engarzada o rota y su posición original. */
     item: Extract<InventoryItem, {
         type: 'equip';
     }>;
-    /** Cantidad final del stack consumido; sin cantidad significa eliminar la instancia. */
     updatedItems: InventoryChangeResult[];
 }
-/** Selecciona la primera piedra coincidente por catálogo dentro del equipo indicado. */
+/** ID del equipo en inventario y UUID de la piedra dentro de su array piedras. */
 export interface ExtractStoneRequest {
     equipmentItemId: string;
-    stoneIdItem: IdItemList;
+    stoneId: string;
 }
-/** Extracción garantizada cuando se cumplen los requisitos y hay espacio disponible. */
-export interface StoneExtractionEvent {
-    type: 'stone_extracted';
+export interface StoneExtractionEventData {
     equipmentItemId: string;
-    /** Índice de base cero que tenía la piedra antes de extraerla. */
+    stoneId: string;
     slotIndex: number;
-    extractedStone: PiedrasInItem;
 }
+/** El fallo convierte la piedra en rota, conservando su UUID para poder limpiarla. */
+export type StoneExtractionEvent = (StoneExtractionEventData & {
+    type: 'stone_extracted';
+    extractedStone: PiedrasInItem;
+}) | (StoneExtractionEventData & {
+    type: 'stone_extraction_failed';
+    originalStone: PiedrasInItem;
+    brokenStone: PiedrasInItem;
+});
 export interface ExtractStoneResponse {
     event: StoneExtractionEvent;
-    /** Equipo completo sin la piedra extraída. */
     item: Extract<InventoryItem, {
         type: 'equip';
     }>;
-    /** Piedra recuperada con nuevo ID, posición y su upgradeLv original. */
+    /** Piedra recuperada si tuvo éxito; vacío si se rompió durante la extracción. */
     newItems: InventoryItem[];
-    /** Cantidades finales y eliminaciones del consumible o stacks modificados. */
     updatedItems: InventoryChangeResult[];
 }
-/** Limpia todas las piedras rotas del equipo usando una unidad del consumible requerido. */
+/** Limpieza individual: consume una unidad del ítem requerido para quitar este UUID. */
 export interface CleanStonesRequest {
     equipmentItemId: string;
+    stoneId: string;
 }
 export interface StoneCleaningEvent {
     type: 'broken_stones_cleaned';
     equipmentItemId: string;
-    /** Índices de base cero de las piedras rotas antes de la limpieza. */
-    removedSlotIndexes: number[];
+    stoneId: string;
+    slotIndex: number;
 }
 export interface CleanStonesResponse {
     event: StoneCleaningEvent;
-    /** Equipo completo sin las piedras rotas. */
     item: Extract<InventoryItem, {
         type: 'equip';
     }>;
-    /** Cantidad final del consumible; sin cantidad significa eliminar la instancia. */
     updatedItems: InventoryChangeResult[];
 }
