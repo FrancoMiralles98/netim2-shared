@@ -4,6 +4,7 @@ import type { CharacterSpeciality } from "../../character/character-stats.type";
 import { ActiveStatusEffectId, StatusEffectConfig } from "../../fight/fight.index";
 import type { IdItemList } from "../../item/iditems/id-item-list.type";
 import type { ItemDTO } from "../../item/item-dto";
+import type { EnchantOperation } from "../../npc/encantador.types";
 import type { ForgeAttemptModifierConfig } from "../../npc/herrero.types";
 import type { StoneCleaningEvent, StoneExtractionEvent } from "../../npc/orfebre.types";
 import type { UNIQUE_ID_SKILLS } from "../../skills/unique-id-skill.enum";
@@ -50,6 +51,18 @@ export type GameConfigResponse = {
         actions: OrfebreActionItemConfig[];
         successChance: number
     };
+    encantador: {
+        /** Acciones disponibles y el material necesario para realizarlas. */
+        actions: EnchantActionItemConfig[];
+        /** Porcentaje de éxito al añadir un bonus. */
+        additionSuccessChance: number;
+    };
+};
+
+/** Acción del encantador y el ítem de catálogo utilizado como material. */
+export type EnchantActionItemConfig = {
+    operation: EnchantOperation;
+    item: ItemDTO;
 };
 
 /** Evento de extracción o limpieza y el ítem utilizado para esa acción. */

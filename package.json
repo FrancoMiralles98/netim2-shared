@@ -1,6 +1,6 @@
 {
   "name": "netim2-shared",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "description": "Types and shared contracts for Netim2 frontend and backend",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -23,6 +23,6 @@
   },
   "homepage": "https://github.com/FrancoMiralles98/netim2-shared#readme",
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "7.0.2"
   }
 }
