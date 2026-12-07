@@ -1,5 +1,7 @@
+import { BonusCategory, BonusTierLv, BonusType } from "../bonus/bonus-index";
 import { InventoryItem } from "../inventory/inventory-item.type";
 import { InventoryChangeResult } from "../inventory/item-to-update.types";
+import { subTypeEquip } from "../item/item-index";
 
 /** Contrato provisional para netim2-shared: identifica la instancia de equipo en inventario. */
 export interface EnchantItemRequest {
@@ -18,4 +20,24 @@ export interface EnchantItemResponse {
     updatedItems: InventoryChangeResult[];
     operation: EnchantOperation;
     outcome: EnchantOutcome;
+}
+
+/** Contratos provisionales del catálogo del encantador para trasladar a netim2-shared. */
+export interface GetEnchantBonusesRequest {
+    subTypeEquip: subTypeEquip;
+}
+
+export type EnchantGenericBonus = BonusType & {
+    category: Extract<BonusCategory, { type: 'generic' }>;
+};
+
+export type EnchantBonus6_7 = BonusType & {
+    category: Extract<BonusCategory, { type: 'bonus6_7' }>;
+};
+
+/** Definiciones completas y rangos base; no representan los rolls de una instancia. */
+export interface GetEnchantBonusesResponse {
+    subTypeEquip: subTypeEquip;
+    tiers: Record<BonusTierLv, EnchantGenericBonus[]>;
+    bonus6_7: EnchantBonus6_7[];
 }

@@ -1,4 +1,4 @@
-import type { AttributesRefKeys, BonusRefKeys } from "../../bonus/bonus-index";
+import type { AttributesRefKeys, BonusRefKeys, BonusTierLv, ItemWeightRarityConfig } from "../../bonus/bonus-index";
 import type { CharacterPersistence } from "../../character/character-persistence.type";
 import type { CharacterSpeciality } from "../../character/character-stats.type";
 import { ActiveStatusEffectId, StatusEffectConfig } from "../../fight/fight.index";
@@ -13,6 +13,10 @@ import type { ZoneNames } from "../zone-names.type";
 /** Configuración pública del juego enviada por el backend al cliente. */
 export type GameConfigResponse = {
     character: CharacterConfig;
+    bonus: {
+        /** Umbrales de rareza según el peso relativo de los bonus del ítem. */
+        itemWeightRarity: ItemWeightRarityConfig;
+    };
     attributes: {
         /** Aporte a las estadísticas por cada punto de atributo. */
         effects: Record<AttributesRefKeys, Partial<Record<BonusRefKeys, number>>>;
@@ -56,6 +60,15 @@ export type GameConfigResponse = {
         actions: EnchantActionItemConfig[];
         /** Porcentaje de éxito al añadir un bonus. */
         additionSuccessChance: number;
+        /** Probabilidades por tier de bonus para equipos normales y especiales. */
+        equipment_tier_bonus_probabilities: {
+            normal: Record<BonusTierLv, number>;
+            special: Record<BonusTierLv, number>;
+        };
+        item_level_config: {
+            scaling_per_item_lv: number;
+            min_multiplier: number;
+        };
     };
 };
 
