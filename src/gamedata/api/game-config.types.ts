@@ -15,7 +15,12 @@ export type GameConfigResponse = {
     character: CharacterConfig;
     bonus: {
         /** Umbrales de rareza según el peso relativo de los bonus del ítem. */
-        itemWeightRarity: ItemWeightRarityConfig;
+        itemWeightRarity: {
+            [Rarity in keyof ItemWeightRarityConfig]: ItemWeightRarityConfig[Rarity] & {
+                /** Porcentaje máximo correspondiente a esta rareza. */
+                maxPercentageValue: number;
+            };
+        };
     };
     attributes: {
         /** Aporte a las estadísticas por cada punto de atributo. */
