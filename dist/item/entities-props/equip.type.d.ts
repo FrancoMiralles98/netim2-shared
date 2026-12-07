@@ -1,4 +1,5 @@
 import { BonusInItem } from "../../bonus/bonus-in-item.type";
+import type { ItemWeightRarity } from "../../bonus/bonus-weight.types";
 import { CharacterRace } from "../../character/character-stats.type";
 import { UpgradeLv } from "../config/general-implicit.type";
 import { ItemBaseType } from "./item-base.type";
@@ -53,6 +54,7 @@ export interface EquipType extends ItemBaseType {
     restricted: CharacterRace[];
     slot: number;
     weight: number;
+    rarity?: ItemWeightRarity;
     especial: boolean;
     implicitBonus: BonusInItem[];
     randomImplicitBonus: BonusInItem[];
