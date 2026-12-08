@@ -4,7 +4,6 @@ import type { CharacterSpeciality } from "../../character/character-stats.type";
 import { ActiveStatusEffectId, StatusEffectConfig } from "../../fight/fight.index";
 import type { IdItemList } from "../../item/iditems/id-item-list.type";
 import type { ItemDTO } from "../../item/item-dto";
-import type { EnchantOperation } from "../../npc/encantador.types";
 import type { ForgeAttemptModifierConfig } from "../../npc/herrero.types";
 import type { StoneCleaningEvent, StoneExtractionEvent } from "../../npc/orfebre.types";
 import type { UNIQUE_ID_SKILLS } from "../../skills/unique-id-skill.enum";
@@ -58,9 +57,7 @@ export type GameConfigResponse = {
     };
     encantador: {
         /** Acciones disponibles y el material necesario para realizarlas. */
-        actions: EnchantActionItemConfig[];
-        /** Porcentaje de éxito al añadir un bonus. */
-        additionSuccessChance: number;
+        actions: EnchantActionItemConfig;
         /** Probabilidades por tier de bonus para equipos normales y especiales. */
         equipment_tier_bonus_probabilities: {
             normal: Record<BonusTierLv, number>;
@@ -72,10 +69,24 @@ export type GameConfigResponse = {
         };
     };
 };
-/** Acción del encantador y el ítem de catálogo utilizado como material. */
+/** Reglas del encantador y materiales de catálogo según la acción y el nivel. */
 export type EnchantActionItemConfig = {
-    operation: EnchantOperation;
-    item: ItemDTO;
+    /** Nivel máximo inclusivo para utilizar los materiales de nivel bajo. */
+    lowLevelMax: number;
+    regularBonusLimit: number;
+    /** Porcentaje de éxito al añadir explícitos o bonus 6/7. */
+    additionSuccessChance: number;
+    add: {
+        low: ItemDTO;
+        high: ItemDTO;
+    };
+    change: {
+        low: ItemDTO;
+        high: ItemDTO;
+    };
+    fifth: ItemDTO;
+    add6_7: ItemDTO;
+    change6_7: ItemDTO;
 };
 /** Evento de extracción o limpieza y el ítem utilizado para esa acción. */
 export type OrfebreActionItemConfig = {
