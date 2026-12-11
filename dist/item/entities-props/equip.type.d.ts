@@ -53,6 +53,8 @@ export interface EquipType extends ItemBaseType {
     legendary: boolean;
     restricted: CharacterRace[];
     slot: number;
+    /** Cantidad máxima de espacios para piedras que puede alcanzar el equipamiento. */
+    maxSlots: number;
     weight: number;
     rarity?: ItemWeightRarity;
     especial: boolean;
