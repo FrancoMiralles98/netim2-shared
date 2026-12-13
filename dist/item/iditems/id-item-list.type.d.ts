@@ -555,6 +555,13 @@ export declare const IdItem: {
     readonly POCION_ROJA_XXL: PocionIdItem.POCION_ROJA_XXL;
     readonly ELIXIR_DEL_SOL_P: PocionIdItem.ELIXIR_DEL_SOL_P;
     readonly POCION_ROJA_T: PocionIdItem.POCION_ROJA_T;
+    readonly POCION_AZUL_P: PocionIdItem.POCION_AZUL_P;
+    readonly POCION_AZUL_M: PocionIdItem.POCION_AZUL_M;
+    readonly POCION_AZUL_G: PocionIdItem.POCION_AZUL_G;
+    readonly POCION_AZUL_XXL: PocionIdItem.POCION_AZUL_XXL;
+    readonly POCION_VERDE_P: PocionIdItem.POCION_VERDE_P;
+    readonly POCION_VERDE_M: PocionIdItem.POCION_VERDE_M;
+    readonly POCION_VERDE_G: PocionIdItem.POCION_VERDE_G;
     readonly MANUAL_DEL_HERRERO: SpecialMiscIdITem.MANUAL_DEL_HERRERO;
     readonly MANUAL_DE_LA_PIEDRA: SpecialMiscIdITem.MANUAL_DE_LA_PIEDRA;
     readonly PIEDRA_ALMA: SpecialMiscIdITem.PIEDRA_ALMA;
