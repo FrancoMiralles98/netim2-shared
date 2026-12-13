@@ -583,5 +583,10 @@ export declare const IdItem: {
     readonly SELLO_DESCONOCIDO: SpecialMiscIdITem.SELLO_DESCONOCIDO;
     readonly PIEDRA_GLIFO: SpecialMiscIdITem.PIEDRA_GLIFO;
     readonly CABEZA_REDUCIDA: SpecialMiscIdITem.CABEZA_REDUCIDA;
+    readonly ESENCIA_ARCANA: SpecialMiscIdITem.ESENCIA_ARCANA;
+    readonly PRISMA_DE_TRANSFIGURACION: SpecialMiscIdITem.PRISMA_DE_TRANSFIGURACION;
+    readonly PINZAS_DEL_TIEMPO: SpecialMiscIdITem.PINZAS_DEL_TIEMPO;
+    readonly PERGAMINO_DE_UNION_V1: SpecialMiscIdITem.PERGAMINO_DE_UNION_V1;
+    readonly PERGAMINO_DE_SEPARACION_V1: SpecialMiscIdITem.PERGAMINO_DE_SEPARACION_V1;
 };
 export type IdItemList = (typeof IdItem)[keyof typeof IdItem];

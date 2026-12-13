@@ -19,6 +19,7 @@ import { BonusRefKeys } from "./bonusListHelper/ref-bonus-name.type";
  * @property bonusValueType Tipo de valor del bonus:
  *  - 'flat' → valor plano
  *  - 'porcentage' → valor porcentual
+ * @property {Blocked} blocked Indica si el bonus está bloqueado y no puede ser modificado.
  *
  *  @property "origin" De donde viene el bonus,
  *  random => si es algo alatorio
@@ -34,6 +35,7 @@ export interface BonusInItem {
     };
     displayFormat: ValueBonusType;
     effects: BonusEffect;
+    blocked?: boolean;
     origin: BonusOrigin;
 }
 export type BonusOrigin = 'configured' | 'random';

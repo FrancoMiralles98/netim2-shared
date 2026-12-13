@@ -1,5 +1,7 @@
 import { IdItemList } from "../iditems/id-item-list.type";
 import { UtilityBaseType } from "./utility-base.type";
+import type { EquipType } from "./equip.type";
+import type { PiedraType } from "./piedra.type";
 /**
  * Representa un ítem de tipo cofre.
  *
@@ -66,13 +68,19 @@ export interface ResourceReward {
     type_resource: 'yang' | 'exp';
 }
 export type RewardTypes = 'exp' | 'item' | 'yang';
-export interface RewardOptions {
-    cantidadChances?: {
-        min: number;
-        max: number;
-    };
-    upgradeChances?: {
-        min: number;
-        max: number;
-    };
+/** Personalización opcional de una recompensa según la familia del ítem. */
+export type RewardOptions = EquipRewardOptions | PiedraRewardOptions | GenericUtilityRewardOptions;
+export interface EquipRewardOptions {
+    type: 'equip';
+    superficial?: Partial<Pick<EquipType, 'itemLv' | 'slot' | 'upgradeLv' | 'especial' | 'forge'>>;
+    bonus?: Partial<Pick<EquipType, 'randomImplicitBonus' | 'explicitBonus' | 'bonus6_7' | 'corruptExplicitBonus' | 'corruptImplicitBonus'>>;
+    piedras?: EquipType['piedras'];
+}
+export interface PiedraRewardOptions {
+    type: 'piedra';
+    upgradeLv?: PiedraType['upgradeLv'];
+}
+export interface GenericUtilityRewardOptions {
+    type: 'generic_utility';
+    cantidad?: UtilityBaseType['cantidad'];
 }

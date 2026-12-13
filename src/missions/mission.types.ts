@@ -1,6 +1,7 @@
 import type { CharacterSpeciality } from '../character/character-stats.type';
 import type { UbicationNames } from '../gamedata/ubication-names.type';
 import type { UpgradeLv } from '../item/config/general-implicit.type';
+import type { RewardOptions } from '../item/entities-props/chest.type';
 import type { IdItemList } from '../item/iditems/id-item-list.type';
 import type { BuffoIdItem } from '../item/iditems/miscs/buffo-id-item.enum';
 import type { PiedraIdItem } from '../item/iditems/miscs/piedra-id-item.enum';
@@ -126,7 +127,7 @@ export interface MissionProgress {
 export type MissionReward =
     | { type: 'yang'; amount: number }
     | { type: 'exp'; amount: number }
-    | { type: 'item'; itemId: IdItemList; quantity: number; upgradeLv?: UpgradeLv };
+    | { type: 'item'; itemId: IdItemList; rewardOptions?: RewardOptions };
 
 /** Recompensa para el detalle de la misión, con la vista previa completa del ítem si corresponde. */
 export type MissionRewardDetail =
