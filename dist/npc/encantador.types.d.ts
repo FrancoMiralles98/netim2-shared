@@ -1,4 +1,5 @@
 import { BonusCategory, BonusTierLv, BonusType } from "../bonus/bonus-index";
+import type { BonusInItem } from "../bonus/bonus-in-item.type";
 import { InventoryItem } from "../inventory/inventory-item.type";
 import { InventoryChangeResult } from "../inventory/item-to-update.types";
 import { subTypeEquip } from "../item/item-index";
@@ -7,7 +8,7 @@ export interface EnchantItemRequest {
     itemId: string;
 }
 /** Operación completada, para distinguir la acción en el frontend. */
-export type EnchantOperation = 'add_explicit' | 'add_fifth' | 'add_6_7' | 'change_explicit' | 'change_6_7' | 'change_random_implicit' | 'reroll_itemlv';
+export type EnchantOperation = 'add_explicit' | 'add_fifth' | 'add_6_7' | 'change_explicit' | 'change_6_7' | 'change_random_implicit' | 'reroll_itemlv' | 'lock_bonus' | 'unlock_bonus';
 /** Un fallo de adición consume el material, pero conserva todos los bonus del equipo. */
 export type EnchantOutcome = 'success' | 'failed';
 /** Equipo final, consumo y resultado para el frontend. Añadir explícitos o 6/7 puede fallar; cambiarlos siempre tiene éxito. */
@@ -19,6 +20,22 @@ export interface EnchantItemResponse {
     operation: EnchantOperation;
     outcome: EnchantOutcome;
 }
+/** ID de instancia del equipo y referencia del bonus que se desea bloquear. */
+export interface LockBonusRequest extends EnchantItemRequest {
+    bonusRef: BonusInItem['bonusRef'];
+}
+/** ID de instancia del equipo y referencia del bonus que se desea desbloquear. */
+export type UnlockBonusRequest = LockBonusRequest;
+/** Equipo completo con el bonus bloqueado y cantidades finales de los materiales consumidos. */
+export type LockBonusResponse = EnchantItemResponse & {
+    operation: 'lock_bonus';
+    outcome: 'success';
+};
+/** Equipo completo con el bonus desbloqueado y cantidades finales de los materiales consumidos. */
+export type UnlockBonusResponse = EnchantItemResponse & {
+    operation: 'unlock_bonus';
+    outcome: 'success';
+};
 /** Usa el mismo contrato que el cambio de bonus explícitos para cambiar los implícitos aleatorios. */
 export type ChangeRandomImplicitRequest = EnchantItemRequest;
 /** Equipo final y consumo del cambio de implícitos aleatorios. */

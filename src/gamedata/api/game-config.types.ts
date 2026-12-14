@@ -85,6 +85,10 @@ export type EnchantActionItemConfig = {
     changeRandomImplicit: { low: ItemDTO; high: ItemDTO };
     /** Material para volver a sortear el itemLv del equipo. */
     rerollItemLv: ItemDTO;
+    /** Material necesario para bloquear un bonus del equipo. */
+    lockBonus: ItemDTO;
+    /** Material necesario para desbloquear un bonus del equipo. */
+    unlockBonus: ItemDTO;
 };
 
 /** Evento de extracción, limpieza o reroll de espacios y el ítem utilizado para esa acción. */
