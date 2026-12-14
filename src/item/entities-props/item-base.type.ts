@@ -9,7 +9,6 @@ export interface ItemBaseType {
   name: string;
   price: number;
   size: Size;
-  img: string;
   acc: boolean;
   itemDropConfig?: ItemDropConfig
   corrupt?: boolean;

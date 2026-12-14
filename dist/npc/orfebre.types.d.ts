@@ -73,3 +73,23 @@ export interface CleanStonesResponse {
     }>;
     updatedItems: InventoryChangeResult[];
 }
+/** IDs de instancia del equipo y del material de inventario usado para volver a sortear los espacios. */
+export interface RerollStoneSlotsRequest {
+    equipmentItemId: string;
+    materialItemId: string;
+}
+/** Resultado del reroll de espacios para piedras, limitado por maxSlots del equipo. */
+export interface StoneSlotsRerolledEvent {
+    type: 'stone_slots_rerolled';
+    equipmentItemId: string;
+    previousSlots: number;
+    slots: number;
+}
+/** Equipo completo con su nuevo slot y cantidades finales de los materiales consumidos. */
+export interface RerollStoneSlotsResponse {
+    event: StoneSlotsRerolledEvent;
+    item: Extract<InventoryItem, {
+        type: 'equip';
+    }>;
+    updatedItems: InventoryChangeResult[];
+}

@@ -9,7 +9,14 @@ export interface EnchantItemRequest {
 }
 
 /** Operación completada, para distinguir la acción en el frontend. */
-export type EnchantOperation = 'add_explicit' | 'add_fifth' | 'add_6_7' | 'change_explicit' | 'change_6_7';
+export type EnchantOperation =
+    | 'add_explicit'
+    | 'add_fifth'
+    | 'add_6_7'
+    | 'change_explicit'
+    | 'change_6_7'
+    | 'change_random_implicit'
+    | 'reroll_itemlv';
 
 /** Un fallo de adición consume el material, pero conserva todos los bonus del equipo. */
 export type EnchantOutcome = 'success' | 'failed';
@@ -21,6 +28,27 @@ export interface EnchantItemResponse {
     operation: EnchantOperation;
     outcome: EnchantOutcome;
 }
+
+/** Usa el mismo contrato que el cambio de bonus explícitos para cambiar los implícitos aleatorios. */
+export type ChangeRandomImplicitRequest = EnchantItemRequest;
+
+/** Equipo final y consumo del cambio de implícitos aleatorios. */
+export type ChangeRandomImplicitResponse = EnchantItemResponse & {
+    operation: 'change_random_implicit';
+    outcome: 'success';
+};
+
+/** IDs de instancia del equipo y del material usado para volver a sortear su itemLv. */
+export interface RerollItemLvRequest extends EnchantItemRequest {
+    materialItemId: string;
+}
+
+/** Equipo completo con el nuevo itemLv y cantidades finales de los materiales consumidos. */
+export type RerollItemLvResponse = EnchantItemResponse & {
+    operation: 'reroll_itemlv';
+    outcome: 'success';
+    previousItemLv: number;
+};
 
 /** Contratos provisionales del catálogo del encantador para trasladar a netim2-shared. */
 export interface GetEnchantBonusesRequest {

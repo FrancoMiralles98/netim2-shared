@@ -5,7 +5,7 @@ import { ActiveStatusEffectId, StatusEffectConfig } from "../../fight/fight.inde
 import type { IdItemList } from "../../item/iditems/id-item-list.type";
 import type { ItemDTO } from "../../item/item-dto";
 import type { ForgeAttemptModifierConfig } from "../../npc/herrero.types";
-import type { StoneCleaningEvent, StoneExtractionEvent } from "../../npc/orfebre.types";
+import type { StoneCleaningEvent, StoneExtractionEvent, StoneSlotsRerolledEvent } from "../../npc/orfebre.types";
 import type { UNIQUE_ID_SKILLS } from "../../skills/unique-id-skill.enum";
 import type { ZoneNames } from "../zone-names.type";
 
@@ -81,11 +81,15 @@ export type EnchantActionItemConfig = {
     fifth: ItemDTO;
     add6_7: ItemDTO;
     change6_7: ItemDTO;
+    /** Materiales para cambiar los implícitos aleatorios según el nivel del equipo. */
+    changeRandomImplicit: { low: ItemDTO; high: ItemDTO };
+    /** Material para volver a sortear el itemLv del equipo. */
+    rerollItemLv: ItemDTO;
 };
 
-/** Evento de extracción o limpieza y el ítem utilizado para esa acción. */
+/** Evento de extracción, limpieza o reroll de espacios y el ítem utilizado para esa acción. */
 export type OrfebreActionItemConfig = {
-    event: StoneExtractionEvent['type'] | StoneCleaningEvent['type'];
+    event: StoneExtractionEvent['type'] | StoneCleaningEvent['type'] | StoneSlotsRerolledEvent['type'];
     item: ItemDTO;
 };
 
