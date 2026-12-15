@@ -1,4 +1,5 @@
-import type { AttributesRefKeys, BonusRefKeys, BonusTierLv, ItemWeightRarityConfig } from "../../bonus/bonus-index";
+import type { AttributesRefKeys, BonusRefKeys, BonusTierLv, ItemWeightRarity, ItemWeightRarityConfig } from "../../bonus/bonus-index";
+import type { subTypeEquip } from "../../item/entities-props/equip.type";
 import type { CharacterPersistence } from "../../character/character-persistence.type";
 import type { CharacterSpeciality } from "../../character/character-stats.type";
 import { ActiveStatusEffectId, StatusEffectConfig } from "../../fight/fight.index";
@@ -56,6 +57,10 @@ export type GameConfigResponse = {
         successChance: number;
     };
     encantador: {
+        /** Cantidad máxima de bonus explícitos que pueden estar bloqueados en un equipo. */
+        max_locked_explicit_bonuses: number;
+        /** Valor máximo por rareza para cada categoría de equipamiento. */
+        max_rarity_by_equip_type: Record<subTypeEquip, Record<ItemWeightRarity, number>>;
         /** Acciones disponibles y el material necesario para realizarlas. */
         actions: EnchantActionItemConfig;
         /** Probabilidades por tier de bonus para equipos normales y especiales. */
