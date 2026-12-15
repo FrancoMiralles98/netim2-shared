@@ -56,19 +56,28 @@ export interface BuyShopItemResponse extends AddItemResult {
     yang: number;
 }
 
-export interface SellShopItemRequest {
+/** Selección de una instancia del inventario y las unidades que se desean vender. */
+export interface SellShopItemRequestEntry {
     /** ID de instancia del inventario, no ID de catálogo. */
     itemId: string;
     /** Unidades a vender; por defecto 1. El equipo solo admite 1. */
     quantity?: number;
 }
 
-export interface SellShopItemResponse {
+/** Resultado de la venta de una instancia dentro de la operación. */
+export interface SellShopItemResponseEntry {
     shopId: NpcShopId;
     itemId: string;
     quantity: number;
     totalPrice: number;
+    /** Saldo final de yang del personaje después de vender toda la selección. */
     yang: number;
     /** Un utility eliminado se devuelve con cantidad 0; un equipo eliminado, solo con id. */
     updatedItems: InventoryChangeResult[];
 }
+
+/** Selección de venta. Para vender un solo objeto se envía un array con una entrada. */
+export type SellShopItemRequest = SellShopItemRequestEntry[];
+
+/** Resultados de las ventas, en el mismo orden que la selección enviada. */
+export type SellShopItemResponse = SellShopItemResponseEntry[];
