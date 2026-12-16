@@ -5,6 +5,7 @@ import type { CharacterSpeciality } from "../../character/character-stats.type";
 import { ActiveStatusEffectId, StatusEffectConfig } from "../../fight/fight.index";
 import type { IdItemList } from "../../item/iditems/id-item-list.type";
 import type { ItemDTO } from "../../item/item-dto";
+import type { MissionDefinition } from "../../missions/mission.types";
 import type { ForgeAttemptModifierConfig } from "../../npc/herrero.types";
 import type { StoneCleaningEvent, StoneExtractionEvent, StoneSlotsRerolledEvent } from "../../npc/orfebre.types";
 import type { UNIQUE_ID_SKILLS } from "../../skills/unique-id-skill.enum";
@@ -13,6 +14,8 @@ import type { ZoneNames } from "../zone-names.type";
 /** Configuración pública del juego enviada por el backend al cliente. */
 export type GameConfigResponse = {
     character: CharacterConfig;
+    /** Identificador, owner y categoría de cada misión del catálogo. */
+    missions: Pick<MissionDefinition, 'id' | 'owner' | 'category'>[];
     bonus: {
         /** Umbrales de rareza según el peso relativo de los bonus del ítem. */
         itemWeightRarity: ItemWeightRarityConfig;
