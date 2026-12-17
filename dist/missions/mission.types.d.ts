@@ -84,6 +84,12 @@ export type MissionAction = {
     event: 'item_equipped';
     itemId?: IdItemList;
 } | {
+    event: 'character_healed';
+    idItem?: IdItemList;
+} | {
+    event: 'item_purchased';
+    idItem?: IdItemList;
+} | {
     event: 'equipment_upgraded';
     itemId?: IdItemList;
 } | {

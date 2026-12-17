@@ -81,6 +81,8 @@ export type MissionAction = {
     | { event: 'speciality_selected'; speciality?: CharacterSpeciality }
     | { event: 'skill_upgraded'; skillId?: UNIQUE_ID_SKILLS }
     | { event: 'item_equipped'; itemId?: IdItemList }
+    | { event: 'character_healed'; idItem?: IdItemList }
+    | { event: 'item_purchased'; idItem?: IdItemList }
     | { event: 'equipment_upgraded'; itemId?: IdItemList }
     | { event: 'equipment_bonus_added'; itemId?: IdItemList }
     | { event: 'equipment_bonus_changed'; itemId?: IdItemList }
