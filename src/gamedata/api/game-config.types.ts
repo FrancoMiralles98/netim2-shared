@@ -49,6 +49,12 @@ export type GameConfigResponse = {
     };
     /** Configuración de cada zona, indexada por su nombre. */
     zonas: { [Name in ZoneNames]: ZoneConfig<Name> };
+    capitan: {
+        /** ID del ítem necesario para reiniciar cada atributo. */
+        reset_atributos: Record<AttributesRefKeys, number>;
+        /** ID del ítem necesario para reiniciar la especialidad. */
+        reset_especialidad: number;
+    };
     herrero: {
         /** Consumibles de mejora con sus datos completos y efectos sobre el intento. */
         modifiers: ForgeModifierItemConfig[];
