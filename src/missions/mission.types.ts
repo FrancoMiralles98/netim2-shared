@@ -1,3 +1,4 @@
+import { CharacterPersistence } from '../character/character-persistence.type';
 import type { CharacterSpeciality } from '../character/character-stats.type';
 import type { UbicationNames } from '../gamedata/ubication-names.type';
 import type { UpgradeLv } from '../item/config/general-implicit.type';
@@ -10,6 +11,7 @@ import type { ItemDTO } from '../item/item-dto';
 import type { IdMobList } from '../mob/id-mob-list.enum';
 import type { EnemyType } from '../mob/mobProps/enemie-type.type';
 import type { UNIQUE_ID_SKILLS } from '../skills/unique-id-skill.enum';
+import { MissionProgressResponse } from './api/mission-api.types';
 import type { IdMissionsList } from './idMissions/id-mission-list.enum';
 
 /** Clasifica una misión como principal, secundaria o de tutorial. */
@@ -95,23 +97,23 @@ export type MissionAction = {
     /** Texto breve para mostrar la acción en el detalle de la misión. */
     shortDescription?: string;
 } & (
-    | { event: 'attribute_point_gained' }
-    | { event: 'attribute_point_allocated'; attribute?: 'VIT' | 'STR' | 'DEX' | 'INT' }
-    | { event: 'speciality_selected'; speciality?: CharacterSpeciality }
-    | { event: 'skill_upgraded'; skillId?: UNIQUE_ID_SKILLS }
-    | { event: 'item_equipped'; itemId?: IdItemList }
-    | { event: 'character_healed'; idItem?: IdItemList }
-    | { event: 'item_purchased'; idItem?: IdItemList }
-    | { event: 'equipment_upgraded'; itemId?: IdItemList }
-    | { event: 'equipment_bonus_added'; itemId?: IdItemList }
-    | { event: 'equipment_bonus_changed'; itemId?: IdItemList }
-    | { event: 'equipment_stone_added'; itemId?: IdItemList; stoneId?: PiedraIdItem }
-    | { event: 'chest_opened'; itemId?: IdItemList }
-    | { event: 'fish_caught'; itemId?: IdItemList }
-    | { event: 'buff_crafted'; itemId?: BuffoIdItem }
-    | { event: 'character_level_up'; minLevel?: number }
-    | { event: 'fight_completed' }
-);
+        | { event: 'attribute_point_gained' }
+        | { event: 'attribute_point_allocated'; attribute?: 'VIT' | 'STR' | 'DEX' | 'INT' }
+        | { event: 'speciality_selected'; speciality?: CharacterSpeciality }
+        | { event: 'skill_upgraded'; skillId?: UNIQUE_ID_SKILLS }
+        | { event: 'item_equipped'; itemId?: IdItemList }
+        | { event: 'character_healed'; idItem?: IdItemList }
+        | { event: 'item_purchased'; idItem?: IdItemList }
+        | { event: 'equipment_upgraded'; itemId?: IdItemList }
+        | { event: 'equipment_bonus_added'; itemId?: IdItemList }
+        | { event: 'equipment_bonus_changed'; itemId?: IdItemList }
+        | { event: 'equipment_stone_added'; itemId?: IdItemList; stoneId?: PiedraIdItem }
+        | { event: 'chest_opened'; itemId?: IdItemList }
+        | { event: 'fish_caught'; itemId?: IdItemList }
+        | { event: 'buff_crafted'; itemId?: BuffoIdItem }
+        | { event: 'character_level_up'; minLevel?: number }
+        | { event: 'fight_completed' }
+    );
 
 /** Cuenta las veces que el personaje realiza la acción especificada. */
 export interface ActionObjective extends ObjectiveBase {
@@ -209,3 +211,24 @@ export interface MissionStep {
     /** Se entregan al completar todos los objetivos del paso, una sola vez por intento. */
     rewards?: readonly MissionReward[];
 }
+
+
+/** Extensiones pendientes de incorporar a netim2-shared. */
+export type MissionCharacterChanges = Partial<Pick<CharacterPersistence,
+    'inventario' | 'yang' | 'lv' | 'exp' | 'exp_next_lv' | 'puntos_atributos' |
+    'puntos_habilidad' | 'atribute_per_lv' | 'stats' | 'atributos' | 'buffos'>>;
+export type MissionRewardUpdates = {
+    /** Valores finales de los campos modificados; aplicar después de los deltas de la acción principal. */
+    changes: MissionCharacterChanges;
+    idMissionsDone: CharacterPersistence['mission_option']['idMissionsDone'];
+    missionsInProgress: MissionProgressResponse[];
+};
+/** Solo se añade cuando hubo entrega de recompensas; las respuestas por lote lo incluyen en cada entrada. */
+export type MissionActionResponse<T> = T extends readonly (infer Entry)[]
+    ? (Entry & { missionUpdates?: MissionRewardUpdates })[]
+    : T & { missionUpdates?: MissionRewardUpdates };
+/** Vista previa de todos los equipos compatibles que se concederán en ese momento. */
+export type ResolvedRaceEquipmentReward = {
+    grantOn: 'accept' | 'claim';
+    rewards: readonly MissionRewardDetail[];
+};
