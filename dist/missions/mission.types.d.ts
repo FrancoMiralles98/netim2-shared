@@ -122,6 +122,10 @@ export type MissionAction = {
     itemId?: IdItemList;
     stoneId?: PiedraIdItem;
 } | {
+    event: 'try_equipment_stone_added';
+    itemId?: IdItemList;
+    stoneId?: PiedraIdItem;
+} | {
     event: 'chest_opened';
     itemId?: IdItemList;
 } | {
@@ -215,7 +219,7 @@ export type MissionDetailResponse = Omit<MissionDefinition, 'rewards' | 'acceptR
     steps: readonly [MissionStepDetail, ...MissionStepDetail[]];
 };
 /** Personaje o lugar del mundo al que está asociada la misión. */
-export type MissionOwner = 'orfebre' | 'encantador' | 'tienda_general' | 'herrero' | 'capitan' | 'pescador' | 'mercado' | 'arena' | 'tienda_armaduras' | 'tienda_armas';
+export type MissionOwner = 'orfebre' | 'encantador' | 'tienda_general' | 'herrero' | 'capitan' | 'pescador' | 'mercado' | 'arena' | 'tienda_armaduras' | 'tienda_armas' | 'establo';
 /** Etapa de la misión con su propio conjunto de objetivos. */
 export interface MissionStep {
     /** Identificador único del paso dentro de la misión. */

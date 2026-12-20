@@ -1,7 +1,6 @@
 import { CharacterPersistence } from '../character/character-persistence.type';
 import type { CharacterSpeciality } from '../character/character-stats.type';
 import type { UbicationNames } from '../gamedata/ubication-names.type';
-import type { UpgradeLv } from '../item/config/general-implicit.type';
 import type { EquipRewardOptions, RewardOptions } from '../item/entities-props/chest.type';
 import type { subTypeEquip } from '../item/entities-props/equip.type';
 import type { IdItemList } from '../item/iditems/id-item-list.type';
@@ -108,6 +107,7 @@ export type MissionAction = {
         | { event: 'equipment_bonus_added'; itemId?: IdItemList }
         | { event: 'equipment_bonus_changed'; itemId?: IdItemList }
         | { event: 'equipment_stone_added'; itemId?: IdItemList; stoneId?: PiedraIdItem }
+        | { event: 'try_equipment_stone_added'; itemId?: IdItemList; stoneId?: PiedraIdItem }
         | { event: 'chest_opened'; itemId?: IdItemList }
         | { event: 'fish_caught'; itemId?: IdItemList }
         | { event: 'buff_crafted'; itemId?: BuffoIdItem }
@@ -201,7 +201,8 @@ export type MissionOwner =
     | 'mercado'
     | 'arena'
     | 'tienda_armaduras'
-    | 'tienda_armas';
+    | 'tienda_armas'
+    | 'establo'
 
 /** Etapa de la misión con su propio conjunto de objetivos. */
 export interface MissionStep {
