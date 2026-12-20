@@ -28,6 +28,7 @@ export type AvailableMissionCountsByOwner = Partial<Record<MissionOwner, number>
 
 export type AcceptMissionRequest = { missionId: IdMissionsList };
 export type MissionAttemptRequest = AcceptMissionRequest & { attemptId: string };
+/** Reclama las recompensas finales del intento. El servidor debe rechazar un intento ya reclamado y confirmar entrega y registro de forma atómica. */
 export type ClaimMissionRequest = MissionAttemptRequest;
 export type RemoveFailedMissionRequest = MissionAttemptRequest;
 export type AcceptMissionResponse = { mission: MissionListEntry };

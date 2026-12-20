@@ -2,6 +2,7 @@ import type { CharacterSpeciality } from '../character/character-stats.type';
 import type { UbicationNames } from '../gamedata/ubication-names.type';
 import type { UpgradeLv } from '../item/config/general-implicit.type';
 import type { RewardOptions } from '../item/entities-props/chest.type';
+import type { subTypeEquip } from '../item/entities-props/equip.type';
 import type { IdItemList } from '../item/iditems/id-item-list.type';
 import type { BuffoIdItem } from '../item/iditems/miscs/buffo-id-item.enum';
 import type { PiedraIdItem } from '../item/iditems/miscs/piedra-id-item.enum';
@@ -22,6 +23,17 @@ export type MissionStatus =
     | 'failed'
     | 'reward_claimed';
 
+/** El equipo se entrega al aceptar o al reclamar; completar los objetivos no lo entrega automáticamente. */
+export type MissionEquipmentRewardTiming = 'accept' | 'claim';
+
+/** El backend selecciona un equipo compatible con la raza, del tipo y nivel indicados. */
+export interface MissionRaceEquipmentRewardConfig {
+    equipmentType: Extract<subTypeEquip, 'arma' | 'armadura' | 'casco'>;
+    /** Nivel requerido para equiparlo; no es su ItemLv ni su nivel de mejora. */
+    lvReq: number;
+    grantOn: MissionEquipmentRewardTiming;
+}
+
 /** Define el contenido y las reglas de una misión en el catálogo. */
 export interface MissionDefinition {
     /** Identificador que el personaje guarda como `MissionProgress.missionId`. */
@@ -38,7 +50,12 @@ export interface MissionDefinition {
     };
     /** Duración máxima del intento en segundos, si tiene límite. */
     timeLimitSeconds?: number;
+    /** Recompensas finales que se entregan al reclamar la misión. */
     rewards: readonly MissionReward[];
+    /** Se entregan al aceptar, una sola vez por intento. Omitir o dejar vacío para no entregar recompensas iniciales. */
+    acceptRewards?: readonly MissionReward[];
+    /** Equipo adicional seleccionado según la raza del personaje y su momento de entrega. */
+    raceEquipmentReward?: MissionRaceEquipmentRewardConfig;
     /** Pasos con sus objetivos. El orden del array define la secuencia si está habilitada. */
     steps: readonly [MissionStep, ...MissionStep[]];
     /** Si es `true`, cada paso se habilita al completar el anterior. Por defecto, todos están habilitados. */
@@ -109,6 +126,16 @@ export interface MissionObjectiveProgress {
     count: number;
 }
 
+/** Registro de entregas del attemptId al que pertenece, para impedir recompensas duplicadas. */
+export interface MissionRewardDeliveryState {
+    /** Si es true, las recompensas iniciales y el equipo con grantOn: 'accept' ya se entregaron. */
+    acceptRewardsGranted?: boolean;
+    /** IDs de pasos cuyas recompensas ya se entregaron. Cada paso se recompensa una sola vez por intento. */
+    rewardedStepIds?: readonly number[];
+    /** Si es true, ya se entregaron las recompensas finales y el equipo con grantOn: 'claim'. */
+    finalRewardsClaimed?: boolean;
+}
+
 /** Progreso de un intento de misión de un personaje. */
 export interface MissionProgress {
     /** ID de la definición correspondiente en el catálogo. */
@@ -123,9 +150,11 @@ export interface MissionProgress {
     /** Momento en que el servidor confirmó que se completaron todos los pasos. */
     completedAt?: Date;
     objectivesProgress: MissionObjectiveProgress[];
+    /** Estado persistido por intento. Ausente equivale a ninguna entrega registrada. */
+    rewardDelivery?: MissionRewardDeliveryState;
 }
 
-/** Una recompensa de yang, experiencia o ítems al cobrar la misión. */
+/** Una recompensa de yang, experiencia o ítems, reutilizable en los distintos momentos de la misión. */
 export type MissionReward =
     | { type: 'yang'; amount: number }
     | { type: 'exp'; amount: number }
@@ -145,13 +174,15 @@ export type MissionObjectiveDetail =
     | ActionObjective;
 
 /** Paso con los datos de sus objetivos listos para mostrar. */
-export type MissionStepDetail = Omit<MissionStep, 'objectives'> & {
+export type MissionStepDetail = Omit<MissionStep, 'objectives' | 'rewards'> & {
     objectives: readonly MissionObjectiveDetail[];
+    rewards?: readonly MissionRewardDetail[];
 };
 
 /** Respuesta del detalle de una misión con sus objetivos y recompensas listos para mostrar. */
-export type MissionDetailResponse = Omit<MissionDefinition, 'rewards' | 'steps'> & {
+export type MissionDetailResponse = Omit<MissionDefinition, 'rewards' | 'acceptRewards' | 'steps'> & {
     rewards: readonly MissionRewardDetail[];
+    acceptRewards?: readonly MissionRewardDetail[];
     steps: readonly [MissionStepDetail, ...MissionStepDetail[]];
 };
 
@@ -173,4 +204,6 @@ export interface MissionStep {
     /** Identificador único del paso dentro de la misión. */
     id: number;
     objectives: readonly MissionObjective[];
+    /** Se entregan al completar todos los objetivos del paso, una sola vez por intento. */
+    rewards?: readonly MissionReward[];
 }

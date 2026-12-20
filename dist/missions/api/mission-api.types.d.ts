@@ -28,6 +28,7 @@ export type AcceptMissionRequest = {
 export type MissionAttemptRequest = AcceptMissionRequest & {
     attemptId: string;
 };
+/** Reclama las recompensas finales del intento. El servidor debe rechazar un intento ya reclamado y confirmar entrega y registro de forma atómica. */
 export type ClaimMissionRequest = MissionAttemptRequest;
 export type RemoveFailedMissionRequest = MissionAttemptRequest;
 export type AcceptMissionResponse = {
