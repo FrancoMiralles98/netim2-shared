@@ -1,7 +1,7 @@
 import type { CharacterSpeciality } from '../character/character-stats.type';
 import type { UbicationNames } from '../gamedata/ubication-names.type';
 import type { UpgradeLv } from '../item/config/general-implicit.type';
-import type { RewardOptions } from '../item/entities-props/chest.type';
+import type { EquipRewardOptions, RewardOptions } from '../item/entities-props/chest.type';
 import type { subTypeEquip } from '../item/entities-props/equip.type';
 import type { IdItemList } from '../item/iditems/id-item-list.type';
 import type { BuffoIdItem } from '../item/iditems/miscs/buffo-id-item.enum';
@@ -32,6 +32,8 @@ export interface MissionRaceEquipmentRewardConfig {
     /** Nivel requerido para equiparlo; no es su ItemLv ni su nivel de mejora. */
     lvReq: number;
     grantOn: MissionEquipmentRewardTiming;
+    /** Personalización del equipo seleccionado para esta recompensa. */
+    rewardOptions?: EquipRewardOptions;
 }
 
 /** Define el contenido y las reglas de una misión en el catálogo. */
@@ -54,8 +56,8 @@ export interface MissionDefinition {
     rewards: readonly MissionReward[];
     /** Se entregan al aceptar, una sola vez por intento. Omitir o dejar vacío para no entregar recompensas iniciales. */
     acceptRewards?: readonly MissionReward[];
-    /** Equipo adicional seleccionado según la raza del personaje y su momento de entrega. */
-    raceEquipmentReward?: MissionRaceEquipmentRewardConfig;
+    /** Equipos adicionales seleccionados según la raza del personaje y su momento de entrega. */
+    raceEquipmentReward?: readonly MissionRaceEquipmentRewardConfig[];
     /** Pasos con sus objetivos. El orden del array define la secuencia si está habilitada. */
     steps: readonly [MissionStep, ...MissionStep[]];
     /** Si es `true`, cada paso se habilita al completar el anterior. Por defecto, todos están habilitados. */
