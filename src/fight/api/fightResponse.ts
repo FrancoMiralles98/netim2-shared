@@ -32,7 +32,7 @@ export type CharacterFightResultResponse = FightCharacterMobResponse & {
     /** Drops ya generados que quedan pendientes de reclamar en el historial. */
     items: ItemDTO[];
     historialId: string;
-    character: Pick<CharacterPersistence, 'lv' | 'exp' | 'exp_next_lv' | 'yang' | 'puntos_atributos' |
+    character: Pick<CharacterPersistence, 'discovery_world' | 'lv' | 'exp' | 'exp_next_lv' | 'yang' | 'puntos_atributos' |
         'puntos_habilidad' | 'atribute_per_lv' | 'stats' | 'atributos' | 'buffos' |
         'timer_mob' | 'timer_metin' | 'timer_boss'>;
 };
