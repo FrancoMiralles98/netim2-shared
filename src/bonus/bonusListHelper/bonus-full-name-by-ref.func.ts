@@ -1,13 +1,12 @@
 import { allFullNameBonusList } from "./bonus-list-full-name.enum";
-import { BonusRefKeys } from "./ref-bonus-name.type";
+import type { BonusRefKeys } from "./ref-bonus-name.type";
 
 /**
  * 
  * @param bonus - refrencia del bonus
- * @returns retorna el nombre completo en base a la referencia del bonus o si
- * no encuentra retorna el bonusRef
+ * @returns Nombre completo de la referencia. El mapa exige una entrada por cada BonusRefKeys.
  */
-export const bonusFullNameByRef = (bonus: BonusRefKeys) => {
+export const bonusFullNameByRef = (bonus: BonusRefKeys): allFullNameBonusList => {
     const REFERENCE = {
         ad: allFullNameBonusList.VALOR_DE_ATAQUE,
         animales: allFullNameBonusList.FUERZA_CONTRA_ANIMALES,
@@ -68,6 +67,8 @@ export const bonusFullNameByRef = (bonus: BonusRefKeys) => {
         penetracion_habilidad: allFullNameBonusList.PENETRACION_HABILIDAD,
         reflectar: allFullNameBonusList.PROB_ES_DE_REFLECTAR_GOLPES_BASICOS,
         regen_hp: allFullNameBonusList.REGENERACION_DE_HP,
+        regen_hp_porcentage: allFullNameBonusList.REGENERACION_PORCENTUAL_DE_HP,
+        regen_mana_porcentage: allFullNameBonusList.REGENERACION_PORCENTUAL_DE_MANA,
         retardo: allFullNameBonusList.PROB_DE_RETARDO,
         robo_vida: allFullNameBonusList.ROBO_DE_VIDA,
         sangrado: allFullNameBonusList.OPCION_DE_SANGRADO,
@@ -102,10 +103,13 @@ export const bonusFullNameByRef = (bonus: BonusRefKeys) => {
         corrupt_acc_monstruos: allFullNameBonusList.CORRUPT_ACC_MONSTRUOS,
         corrupt_acc_daño_critico: allFullNameBonusList.CORRUPT_ACC_DAÑO_CRITICO,
         corrupt_acc_hp: allFullNameBonusList.CORRUPT_ACC_MAX_HP,
+        corrupt_acc_mana: allFullNameBonusList.CORRUPT_ACC_MAX_MANA,
+        corrupt_acc_bonus_electrico: allFullNameBonusList.CORRUPT_ACC_BONUS_ELECTRICO,
         corrupt_acc_duracion_estado: allFullNameBonusList.CORRUPT_ACC_DURACION_ESTADO,
         corrupt_acc_vm: allFullNameBonusList.CORRUPT_ACC_VM,
         corrupt_acc_bonus_estado: allFullNameBonusList.CORRUPT_ACC_BONUS_ESTADO,
         corrupt_acc_regen_hp: allFullNameBonusList.CORRUPT_ACC_REGEN_HP,
+        corrupt_acc_regen_mana: allFullNameBonusList.CORRUPT_ACC_REGEN_MANA,
         corrupt_acc_bonus_veneno: allFullNameBonusList.CORRUPT_ACC_BONUS_VENENO,
         corrupt_acc_vh: allFullNameBonusList.CORRUPT_ACC_VH,
         corrupt_acc_bonus_sangrado: allFullNameBonusList.CORRUPT_ACC_BONUS_SANGRAD,
@@ -114,5 +118,5 @@ export const bonusFullNameByRef = (bonus: BonusRefKeys) => {
         corrupt_acc_def_media: allFullNameBonusList.CORRUPT_ACC_RESISTENCIA_AL_DAÑO_DE_MEDIA,
     } satisfies Record<BonusRefKeys, allFullNameBonusList>
 
-    return REFERENCE[bonus] ?? bonus
+    return REFERENCE[bonus]
 }

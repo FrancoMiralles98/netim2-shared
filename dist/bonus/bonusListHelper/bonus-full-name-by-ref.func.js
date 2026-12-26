@@ -5,8 +5,7 @@ const bonus_list_full_name_enum_1 = require("./bonus-list-full-name.enum");
 /**
  *
  * @param bonus - refrencia del bonus
- * @returns retorna el nombre completo en base a la referencia del bonus o si
- * no encuentra retorna el bonusRef
+ * @returns Nombre completo de la referencia. El mapa exige una entrada por cada BonusRefKeys.
  */
 const bonusFullNameByRef = (bonus) => {
     const REFERENCE = {
@@ -69,6 +68,8 @@ const bonusFullNameByRef = (bonus) => {
         penetracion_habilidad: bonus_list_full_name_enum_1.allFullNameBonusList.PENETRACION_HABILIDAD,
         reflectar: bonus_list_full_name_enum_1.allFullNameBonusList.PROB_ES_DE_REFLECTAR_GOLPES_BASICOS,
         regen_hp: bonus_list_full_name_enum_1.allFullNameBonusList.REGENERACION_DE_HP,
+        regen_hp_porcentage: bonus_list_full_name_enum_1.allFullNameBonusList.REGENERACION_PORCENTUAL_DE_HP,
+        regen_mana_porcentage: bonus_list_full_name_enum_1.allFullNameBonusList.REGENERACION_PORCENTUAL_DE_MANA,
         retardo: bonus_list_full_name_enum_1.allFullNameBonusList.PROB_DE_RETARDO,
         robo_vida: bonus_list_full_name_enum_1.allFullNameBonusList.ROBO_DE_VIDA,
         sangrado: bonus_list_full_name_enum_1.allFullNameBonusList.OPCION_DE_SANGRADO,
@@ -103,10 +104,13 @@ const bonusFullNameByRef = (bonus) => {
         corrupt_acc_monstruos: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_MONSTRUOS,
         corrupt_acc_daño_critico: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_DAÑO_CRITICO,
         corrupt_acc_hp: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_MAX_HP,
+        corrupt_acc_mana: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_MAX_MANA,
+        corrupt_acc_bonus_electrico: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_BONUS_ELECTRICO,
         corrupt_acc_duracion_estado: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_DURACION_ESTADO,
         corrupt_acc_vm: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_VM,
         corrupt_acc_bonus_estado: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_BONUS_ESTADO,
         corrupt_acc_regen_hp: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_REGEN_HP,
+        corrupt_acc_regen_mana: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_REGEN_MANA,
         corrupt_acc_bonus_veneno: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_BONUS_VENENO,
         corrupt_acc_vh: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_VH,
         corrupt_acc_bonus_sangrado: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_BONUS_SANGRAD,
@@ -114,6 +118,6 @@ const bonusFullNameByRef = (bonus) => {
         corrupt_acc_bonus_fuego: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_BONUS_INCENDIO,
         corrupt_acc_def_media: bonus_list_full_name_enum_1.allFullNameBonusList.CORRUPT_ACC_RESISTENCIA_AL_DAÑO_DE_MEDIA,
     };
-    return REFERENCE[bonus] ?? bonus;
+    return REFERENCE[bonus];
 };
 exports.bonusFullNameByRef = bonusFullNameByRef;

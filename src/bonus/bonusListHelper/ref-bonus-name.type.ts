@@ -92,6 +92,8 @@ export type AttributesRefKeys = 'VIT' | 'INT' | 'STR' | 'DEX'
 
 
 export type BonusDefinitionRefKeys = 
+| 'regen_hp_porcentage'
+| 'regen_mana_porcentage'
 | 'corrupt_acc_VIT'
 | 'corrupt_acc_misticos'
 | 'corrupt_acc_STR'
@@ -106,10 +108,13 @@ export type BonusDefinitionRefKeys =
 | 'corrupt_acc_monstruos'
 | 'corrupt_acc_daño_critico'
 | 'corrupt_acc_hp'
+| 'corrupt_acc_mana'
 | 'corrupt_acc_duracion_estado'
+| 'corrupt_acc_bonus_electrico'
 | 'corrupt_acc_vm'
 | 'corrupt_acc_bonus_estado'
 | 'corrupt_acc_regen_hp'
+| 'corrupt_acc_regen_mana'
 | 'corrupt_acc_bonus_veneno'
 | 'corrupt_acc_vh'
 | 'corrupt_acc_bonus_sangrado'
