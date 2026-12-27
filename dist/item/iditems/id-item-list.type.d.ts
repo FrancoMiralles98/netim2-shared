@@ -99,6 +99,7 @@ export declare const IdItem: {
     readonly CAMPANA_PAJARO_TRUENO: CampanaIdItems.CAMPANA_PAJARO_TRUENO;
     readonly CAMPANA_CIELO_Y_TIERRA: CampanaIdItems.CAMPANA_CIELO_Y_TIERRA;
     readonly CAMPANA_BAMBU: CampanaIdItems.CAMPANA_BAMBU;
+    readonly CAMPANA_DE_HIERRO_VIEJO: CampanaIdItems.CAMPANA_DE_HIERRO_VIEJO;
     readonly DAGA: DagaIdItems.DAGA;
     readonly AMIJA: DagaIdItems.AMIJA;
     readonly DAGA_COBRA: DagaIdItems.DAGA_COBRA;

@@ -12,8 +12,9 @@ import { BonusRefKeys } from "./ref-bonus-name.type";
  * - `generic` → Bonus estándar que utilizan tiers numéricos (1–4).
  * - `corrupt` → Bonus especiales corruptos con reglas propias.
  * - `bonus6_7` → Bonus especiales de alto nivel (slots 6 y 7).
+ * - `implicit` → Bonus internos del bonus con sus escalados propios.
  */
-export type BonusCategory = Generic | Corrupt | Bonus6_7;
+export type BonusCategory = Generic | Corrupt | Bonus6_7 | Implicit;
 /**
  * Niveles de tier para bonus genéricos.
  *
@@ -54,6 +55,10 @@ export type Corrupt = {
 export type Bonus6_7 = {
     type: 'bonus6_7';
 };
+/** Temporal hasta incorporar Implicit a BonusCategory en netim2-shared. */
+export interface Implicit {
+    type: 'implicit';
+}
 /**
  * Representa un bonus completo dentro del sistema.
  *

@@ -20,4 +20,5 @@ var CampanaIdItems;
     CampanaIdItems[CampanaIdItems["CAMPANA_PAJARO_TRUENO"] = 510] = "CAMPANA_PAJARO_TRUENO";
     CampanaIdItems[CampanaIdItems["CAMPANA_CIELO_Y_TIERRA"] = 511] = "CAMPANA_CIELO_Y_TIERRA";
     CampanaIdItems[CampanaIdItems["CAMPANA_BAMBU"] = 512] = "CAMPANA_BAMBU";
+    CampanaIdItems[CampanaIdItems["CAMPANA_DE_HIERRO_VIEJO"] = 513] = "CAMPANA_DE_HIERRO_VIEJO"; //lv1
 })(CampanaIdItems || (exports.CampanaIdItems = CampanaIdItems = {}));
